@@ -10,5 +10,4 @@ return {
     "DBUIAddConnection",
     "DBUIFindBuffer",
   },
-  init = function() end,
 }

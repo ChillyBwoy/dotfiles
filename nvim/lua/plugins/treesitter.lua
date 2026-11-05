@@ -15,9 +15,17 @@ return {
       "gleam",
       "typescript",
       "python",
-      "gleam",
       "markdown",
       "markdown_inline",
+    })
+
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("treesitter_highlight", { clear = true }),
+      pattern = { "elixir" },
+      callback = function(event)
+        vim.treesitter.start(event.buf)
+      end,
+      desc = "Enable Tree-sitter highlighting for Elixir",
     })
   end,
 }

@@ -1,6 +1,4 @@
--- Make sure to setup `mapleader` and `maplocalleader` before
--- loading lazy.nvim so that mappings are correct.
--- This is also a good place to setup other settings (vim.opt)
+-- Leaders must be set before lazy.nvim registers plugin keymaps.
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
@@ -40,12 +38,3 @@ vim.opt.number = true -- shows line numbers;
 
 -- Cursor
 vim.opt.cursorline = true
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "elixir" },
-  callback = function()
-    vim.treesitter.start()
-  end,
-})
-
-vim.lsp.enable("gleam")

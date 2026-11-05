@@ -1,3 +1,3 @@
-require("options")
-require("configs.lazy")
-require("configs.mapping")
+require("config.options")
+require("config.lazy")
+require("config.keymaps")

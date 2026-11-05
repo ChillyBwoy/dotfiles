@@ -1,9 +1,10 @@
 return {
   "nvim-tree/nvim-tree.lua",
+  -- Load before VimEnter so opening a directory works with netrw disabled.
   lazy = false,
-  cmd = {
-    "NvimTreeToggle",
-    "NvimTreeFocus",
+  keys = {
+    { "<C-S-b>", "<cmd>NvimTreeToggle<CR>", desc = "nvim-tree toggle window" },
+    { "<leader><tab>", "<cmd>NvimTreeFocus<CR>", desc = "nvim-tree focus window" },
   },
   opts = {
     sort = {
@@ -24,7 +25,7 @@ return {
       exclude = {
         ".gitkeep",
         ".gitignore",
-      }
+      },
     },
   },
 }

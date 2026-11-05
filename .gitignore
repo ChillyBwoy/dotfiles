@@ -1,6 +1,2 @@
 .DS_Store
 .vscode
-
-# nvim
-nvim/lazy-lock.json
-
