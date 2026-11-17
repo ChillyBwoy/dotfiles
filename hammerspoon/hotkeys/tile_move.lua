@@ -1,4 +1,5 @@
-local MODIFIERS = { "cmd", "alt", "ctrl" }
+local MODIFIERS = { "ctrl", "alt", "cmd" }
+local HELP, bindHotkey = require("lib.hotkeys").createHelpSection("Window Placement", MODIFIERS)
 
 local function tileWindow(xPosition, yPosition, widthRatio, heightRatio)
   local window = hs.window.focusedWindow()
@@ -23,7 +24,9 @@ local function tileWindow(xPosition, yPosition, widthRatio, heightRatio)
   })
 end
 
-hs.hotkey.bind(MODIFIERS, "Left", function() tileWindow(0, 0, 0.5, 1) end)
-hs.hotkey.bind(MODIFIERS, "Right", function() tileWindow(0.5, 0, 0.5, 1) end)
-hs.hotkey.bind(MODIFIERS, "Up", function() tileWindow(0, 0, 1, 0.5) end)
-hs.hotkey.bind(MODIFIERS, "Down", function() tileWindow(0, 0.5, 1, 0.5) end)
+bindHotkey("Left", "Left half", function() tileWindow(0, 0, 0.5, 1) end)
+bindHotkey("Right", "Right half", function() tileWindow(0.5, 0, 0.5, 1) end)
+bindHotkey("Up", "Top half", function() tileWindow(0, 0, 1, 0.5) end)
+bindHotkey("Down", "Bottom half", function() tileWindow(0, 0.5, 1, 0.5) end)
+
+return { help = HELP }

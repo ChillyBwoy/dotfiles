@@ -1,5 +1,6 @@
 local MOVE_STEP = 50
-local MODIFIERS = { "cmd", "alt", "ctrl" }
+local MODIFIERS = { "ctrl", "alt", "cmd" }
+local HELP, bindHotkey = require("lib.hotkeys").createHelpSection("Move Window", MODIFIERS)
 
 local function moveWindow(xDirection, yDirection)
   local window = hs.window.focusedWindow()
@@ -14,12 +15,13 @@ local function moveWindow(xDirection, yDirection)
   window:setFrame(frame)
 end
 
-hs.hotkey.bind(MODIFIERS, "Y", function() moveWindow(-1, -1) end)
-hs.hotkey.bind(MODIFIERS, "K", function() moveWindow(0, -1) end)
-hs.hotkey.bind(MODIFIERS, "U", function() moveWindow(1, -1) end)
-hs.hotkey.bind(MODIFIERS, "H", function() moveWindow(-1, 0) end)
-hs.hotkey.bind(MODIFIERS, "L", function() moveWindow(1, 0) end)
-hs.hotkey.bind(MODIFIERS, "B", function() moveWindow(-1, 1) end)
-hs.hotkey.bind(MODIFIERS, "J", function() moveWindow(0, 1) end)
-hs.hotkey.bind(MODIFIERS, "N", function() moveWindow(1, 1) end)
+bindHotkey("Y", "Move window up-left", function() moveWindow(-1, -1) end)
+bindHotkey("K", "Move window up", function() moveWindow(0, -1) end)
+bindHotkey("U", "Move window up-right", function() moveWindow(1, -1) end)
+bindHotkey("H", "Move window left", function() moveWindow(-1, 0) end)
+bindHotkey("L", "Move window right", function() moveWindow(1, 0) end)
+bindHotkey("B", "Move window down-left", function() moveWindow(-1, 1) end)
+bindHotkey("J", "Move window down", function() moveWindow(0, 1) end)
+bindHotkey("N", "Move window down-right", function() moveWindow(1, 1) end)
 
+return { help = HELP }

@@ -5,6 +5,7 @@ local INPUT_SOURCES = {
   ru = "com.apple.keylayout.Russian",
   ja = "com.apple.inputmethod.Kotoeri.RomajiTyping.Japanese",
 }
+local HELP, bindHotkey = require("lib.hotkeys").createHelpSection("Input Sources", MODIFIERS)
 
 local function switchInputSource(language)
   local previousApp = hs.application.frontmostApplication()
@@ -32,6 +33,8 @@ local function switchInputSource(language)
   end)
 end
 
-hs.hotkey.bind(MODIFIERS, "1", function() switchInputSource("en") end)
-hs.hotkey.bind(MODIFIERS, "2", function() switchInputSource("ru") end)
-hs.hotkey.bind(MODIFIERS, "3", function() switchInputSource("ja") end)
+bindHotkey("1", "Switch to English", function() switchInputSource("en") end)
+bindHotkey("2", "Switch to Russian", function() switchInputSource("ru") end)
+bindHotkey("3", "Switch to Japanese", function() switchInputSource("ja") end)
+
+return { help = HELP }

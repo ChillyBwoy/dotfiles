@@ -1,7 +1,8 @@
-local MODIFIERS = { "cmd", "alt", "ctrl" }
+local MODIFIERS = { "ctrl", "alt", "cmd" }
 local SIZE_STEP = 0.05
 local MIN_SIZE_RATIO = 0.1
 local MAX_SIZE_RATIO = 1
+local HELP, bindHotkey = require("lib.hotkeys").createHelpSection("Resize Window", MODIFIERS)
 
 local function resizeWindow(direction)
   local window = hs.window.focusedWindow()
@@ -67,9 +68,11 @@ local function resizeWindowEdge(edge, direction)
   window:setFrame(frame)
 end
 
-hs.hotkey.bind(MODIFIERS, "-", function() resizeWindow(-1) end)
-hs.hotkey.bind(MODIFIERS, "=", function() resizeWindow(1) end)
-hs.hotkey.bind(MODIFIERS, "[", function() resizeWindowEdge("left", -1) end)
-hs.hotkey.bind(MODIFIERS, ";", function() resizeWindowEdge("left", 1) end)
-hs.hotkey.bind(MODIFIERS, "]", function() resizeWindowEdge("right", 1) end)
-hs.hotkey.bind(MODIFIERS, "'", function() resizeWindowEdge("right", -1) end)
+bindHotkey("-", "Shrink from center", function() resizeWindow(-1) end)
+bindHotkey("=", "Enlarge from center", function() resizeWindow(1) end)
+bindHotkey("[", "Expand left edge", function() resizeWindowEdge("left", -1) end)
+bindHotkey(";", "Shrink left edge", function() resizeWindowEdge("left", 1) end)
+bindHotkey("]", "Expand right edge", function() resizeWindowEdge("right", 1) end)
+bindHotkey("'", "Shrink right edge", function() resizeWindowEdge("right", -1) end)
+
+return { help = HELP }

@@ -1,5 +1,6 @@
 local MODIFIERS = { "ctrl", "alt", "cmd" }
 local CENTERED_WINDOW_AREA_RATIO = 0.5
+local HELP, bindHotkey = require("lib.hotkeys").createHelpSection("Window Management", MODIFIERS)
 
 local function tileVisibleWindows()
   local windowsByScreen = {}
@@ -76,5 +77,7 @@ local function centerFocusedWindow()
   })
 end
 
-hs.hotkey.bind(MODIFIERS, "M", tileVisibleWindows)
-hs.hotkey.bind(MODIFIERS, "C", centerFocusedWindow)
+bindHotkey("M", "Tile all visible windows", tileVisibleWindows)
+bindHotkey("C", "Center focused window", centerFocusedWindow)
+
+return { help = HELP }
