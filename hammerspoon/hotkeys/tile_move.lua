@@ -29,4 +29,9 @@ bindHotkey("Right", "Right half", function() tileWindow(0.5, 0, 0.5, 1) end)
 bindHotkey("Up", "Top half", function() tileWindow(0, 0, 1, 0.5) end)
 bindHotkey("Down", "Bottom half", function() tileWindow(0, 0.5, 1, 0.5) end)
 
+bindHotkey("U", "Top-left quarter", function() tileWindow(0, 0, 0.5, 0.5) end)
+bindHotkey("I", "Top-right quarter", function() tileWindow(0.5, 0, 0.5, 0.5) end)
+bindHotkey("J", "Bottom-left quarter", function() tileWindow(0, 0.5, 0.5, 0.5) end)
+bindHotkey("K", "Bottom-right quarter", function() tileWindow(0.5, 0.5, 0.5, 0.5) end)
+
 return { help = HELP }
