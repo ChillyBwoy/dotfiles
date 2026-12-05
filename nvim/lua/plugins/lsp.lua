@@ -68,6 +68,7 @@ return {
         end
 
         map("<leader>gd", vim.lsp.buf.definition, "LSP Go to Definition")
+        map("<leader>gr", vim.lsp.buf.references, "LSP References")
         map("<leader>ca", vim.lsp.buf.code_action, "LSP code action")
         map("<leader>rn", vim.lsp.buf.rename, "LSP rename variable")
         map("K", function()
