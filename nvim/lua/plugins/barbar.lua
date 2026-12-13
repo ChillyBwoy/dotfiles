@@ -21,6 +21,10 @@ return {
     end
     return keys
   end,
-  opts = {},
-  version = "^1.0.0",
+  opts = {
+    -- The alternate buffer can be NvimTree after opening a file from the sidebar.
+    focus_on_close = "right",
+  },
+  -- Neovim 0.13 support landed after the v1.9.1 release.
+  commit = "a4bef5b4fc1f064f2f673172252028eae18191c9",
 }
