@@ -11,6 +11,8 @@ return {
     { "<leader>fg", "<cmd>Telescope live_grep<CR>", desc = "Telescope live grep" },
     { "<leader>fb", "<cmd>Telescope buffers<CR>", desc = "Telescope buffers" },
     { "<leader>fh", "<cmd>Telescope help_tags<CR>", desc = "Telescope help tags" },
+    { "<leader>gs", "<cmd>Telescope git_status<CR>", desc = "Git status and diff preview" },
+    { "<leader>gc", "<cmd>Telescope git_commits<CR>", desc = "Git commit history" },
   },
   opts = {},
   config = function(_, opts)
