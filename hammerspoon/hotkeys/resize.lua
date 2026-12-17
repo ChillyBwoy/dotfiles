@@ -51,18 +51,23 @@ local function resizeWindowEdge(edge, direction)
 
   local screenFrame = screen:frame()
   local frame = window:frame()
-  local step = screenFrame.w * SIZE_STEP
-  local minWidth = screenFrame.w * MIN_SIZE_RATIO
+  local movesStart = edge == "left" or edge == "top"
+  local vertical = edge == "top" or edge == "bottom"
+  local position = vertical and "y" or "x"
+  local size = vertical and "h" or "w"
+  local step = screenFrame[size] * SIZE_STEP
+  local minSize = screenFrame[size] * MIN_SIZE_RATIO
 
-  if edge == "left" then
-    local right = frame.x + frame.w
-    local newX = math.max(screenFrame.x, math.min(right - minWidth, frame.x + direction * step))
-    frame.x = newX
-    frame.w = right - newX
+  local start = frame[position]
+  local finish = start + frame[size]
+  if movesStart then
+    local newStart = math.max(screenFrame[position], math.min(finish - minSize, start + direction * step))
+    frame[position] = newStart
+    frame[size] = finish - newStart
   else
-    local screenRight = screenFrame.x + screenFrame.w
-    local newRight = math.max(frame.x + minWidth, math.min(screenRight, frame.x + frame.w + direction * step))
-    frame.w = newRight - frame.x
+    local screenEnd = screenFrame[position] + screenFrame[size]
+    local newEnd = math.max(start + minSize, math.min(screenEnd, finish + direction * step))
+    frame[size] = newEnd - start
   end
 
   window:setFrame(frame)
@@ -74,5 +79,9 @@ bindHotkey("[", "Expand left edge", function() resizeWindowEdge("left", -1) end)
 bindHotkey(";", "Shrink left edge", function() resizeWindowEdge("left", 1) end)
 bindHotkey("]", "Expand right edge", function() resizeWindowEdge("right", 1) end)
 bindHotkey("'", "Shrink right edge", function() resizeWindowEdge("right", -1) end)
+bindHotkey("E", "Expand top edge", function() resizeWindowEdge("top", -1) end)
+bindHotkey("D", "Shrink top edge", function() resizeWindowEdge("top", 1) end)
+bindHotkey("F", "Expand bottom edge", function() resizeWindowEdge("bottom", 1) end)
+bindHotkey("R", "Shrink bottom edge", function() resizeWindowEdge("bottom", -1) end)
 
 return { help = HELP }
