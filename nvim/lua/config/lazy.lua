@@ -17,7 +17,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- If it returns a lazy.nvim spec, it is added to the plugin specs.
-local spec = { { import = "plugins" } }
+local spec = { { import = "plugins" }, { import = "system" } }
 local private = vim.fn.stdpath("config") .. "/lua/private/init.lua"
 if vim.fn.filereadable(private) == 1 then
   local private_spec = dofile(private)
@@ -31,4 +31,3 @@ require("lazy").setup({
   spec = spec,
   checker = { enabled = false },
 })
-
